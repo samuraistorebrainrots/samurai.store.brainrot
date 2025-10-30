@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SAMURAI STORE</title>
+  <style>/* botão flutuante do WhatsApp */
+.whatsapp-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #25d366;
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 50px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  z-index: 999;
+}
+.whatsapp-float:hover {
+  background-color: #20ba5a;
+  transform: scale(1.05);
+}/* Animação de pulsar suave */
+.whatsapp-float {
+  animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+
+.whatsapp-icon {
+  width: 24px;
+  height: 24px;
+}
+
+    :root{--accent:#0b0b0b;--muted:#f7f2ea}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:var(--muted)}
+    .site{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:28px}
+    header{width:100%;max-width:1100px;display:flex;align-items:center;gap:20px}
+    .logo{display:flex;align-items:center;gap:18px}
+    .logo img{height:96px;width:auto;border-radius:12px;object-fit:cover;box-shadow:0 6px 18px rgba(0,0,0,0.12)}
+    .brand{font-weight:800;font-size:34px;color:var(--accent);letter-spacing:1px}
+
+    main{width:100%;max-width:1100px;margin-top:22px;background:#fff;border-radius:14px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,0.06)}
+    .row{display:flex;gap:24px;align-items:flex-start}
+    .visual{flex:1;min-height:360px;display:flex;align-items:center;justify-content:center}
+    .visual img{max-width:100%;max-height:520px;border-radius:10px}
+    .panel{width:380px;min-width:280px}
+
+    .card{background:linear-gradient(180deg,#fff,#fbfbfb);padding:18px;border-radius:10px;border:1px solid rgba(0,0,0,0.04)}
+    label{display:block;font-size:14px;margin-bottom:8px;color:#333}
+    input[type=text]{width:100%;padding:12px;border-radius:8px;border:1px solid #ddd;font-size:16px}
+    .actions{margin-top:12px;display:flex;gap:10px}
+    button{padding:10px 12px;border-radius:8px;border:0;background:var(--accent);color:#fff;font-weight:700;cursor:pointer}
+    button.ghost{background:transparent;color:var(--accent);border:1px solid rgba(0,0,0,0.06)}
+
+    .contact{margin-top:16px;padding:12px;border-radius:8px;background:#fff8e6;border:1px solid rgba(0,0,0,0.03)}
+    .contact a{display:inline-block;margin-top:8px}
+
+    /* modal */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.45);display:none;align-items:center;justify-content:center}
+    .modal{background:#fff;padding:20px;border-radius:12px;max-width:520px;width:94%;box-shadow:0 20px 40px rgba(0,0,0,0.25)}
+    .modal h3{margin:0 0 8px 0}
+    .attention{background:#fff3f0;border-left:4px solid #ff3b30;padding:12px;border-radius:8px;margin-top:12px}
+
+    footer{width:100%;max-width:1100px;margin-top:18px;text-align:center;color:#666;font-size:13px}
+
+    @media (max-width:880px){
+      .row{flex-direction:column}
+      .panel{width:100%}
+      .visual img{max-height:320px}
+    }
+  </style>
+</head>
+<body>
+  <div class="site">
+    <header>
+      <div class="logo"><img src="samurai_logo.png" alt="Samurai Store">
+        <div class="brand">SAMURAI STORE</div>
+      </div>
+    </header>
+
+    <main>
+      <div class="row">
+        <div class="visual card">
+          <img src="ChatGPT Image 29 de out. de 2025, 11_37_58.png" alt="Samurai Store - visual">
+        </div>
+
+        <aside class="panel">
+          <div class="card">
+            <label for="price">Coloque o preço do brainrot que deseja comprar:</label>
+            <input id="price" type="text" inputmode="numeric" placeholder="Ex: 150,00" />
+            <div class="actions"><p id="errorMessage" style="color:red; font-weight:bold; margin-top:10px;"></p>
+
+              <button id="confirmBtn">Confirmar preço</button>
+              <button class="ghost" id="clearBtn">Limpar</button>
+            </div>
+
+            <div id="after" class="contact" style="display:none">
+              <div><strong>Próximo passo:</strong> você poderá falar com o vendedor para escolher seu brainrot.</div>
+              <a id="startChat" href="#">Falar com o vendedor →</a>
+            </div>
+
+            <div id="contacts" style="display:none;margin-top:12px">
+              <div class="card">
+                <strong>ATENÇÃO !!!</strong>
+                <div class="attention">ANTES DE FALAR COM O VENDEDOR DIGA O PREÇO DO BRAINROT QUE DESEJA !!</div>
+                <p style="margin-top:12px">Esse é o WhatsApp do vendedor: <br><a id="whatsappLink" href="#" target="_blank">+55 11 9 1782-4760</a></p>
+                <p>Não tem WhatsApp? Fale pelo TikTok: <a href="https://www.tiktok.com/@samurai.store.brainrots" target="_blank">@samurai.store.brainrots</a></p>
+              </div>
+            </div>
+
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer>
+      © SAMURAI STORE • Use sempre com responsabilidade
+    </footer>
+  </div>
+
+  <!-- modal -->
+  <div id="modal" class="modal-backdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <h3>Você deseja falar com o vendedor para escolher seu brainrot desse preço?</h3>
+      <p id="modalPriceText"></p>
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px">
+        <button id="modalCancel" class="ghost">Cancelar</button>
+        <button id="modalOk">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const priceInput = document.getElementById('price');
+    const confirmBtn = document.getElementById('confirmBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const after = document.getElementById('after');
+    const modal = document.getElementById('modal');
+    const modalPriceText = document.getElementById('modalPriceText');
+    const modalOk = document.getElementById('modalOk');
+    const modalCancel = document.getElementById('modalCancel');
+    const contacts = document.getElementById('contacts');
+    const startChat = document.getElementById('startChat');
+    const whatsappLink = document.getElementById('whatsappLink');
+
+    // número do vendedor (já informado por você)
+    const sellerPhone = '5511917824760'; // formato para wa.me -> país + ddd + número
+    const sellerDisplay = '+55 11 9 1782-4760';
+
+    function cleanPrice(v){
+      if(!v) return '';
+      // aceita vírgula ou ponto, remove tudo o que não for dígito, vírgula ou ponto
+      return v.replace(/[^0-9.,]/g,'').trim();
+    }
+
+    confirmBtn.addEventListener('click', () => {
+  const raw = priceInput.value || '';
+  const cleaned = cleanPrice(raw);
+  const errorMessage = document.getElementById('errorMessage');
+
+  // Verifica se o valor está vazio ou contém letras
+  if (!cleaned || isNaN(cleaned.replace(',', '.'))) {
+    errorMessage.textContent = "Coloque o preço certo!";
+    return;
+  }
+
+  // Se estiver tudo certo, limpa o aviso e mostra o modal
+  errorMessage.textContent = "";
+  modalPriceText.textContent = 'Preço informado: ' + cleaned;
+  modal.style.display = 'flex';
+});
+
+
+
+    modalCancel.addEventListener('click',()=>{ modal.style.display='none'; });
+
+    modalOk.addEventListener('click',()=>{
+      modal.style.display='none';
+      after.style.display = 'block';
+      contacts.style.display = 'block';
+      // configura link do WhatsApp com mensagem pronta
+      const price = encodeURIComponent(priceInput.value || '');
+      const waLink = `https://wa.me/${sellerPhone}?text=${encodeURIComponent('Olá ! Me interessei e quero comprar um brainrot, você tem um brainrot desse preço? ' + price)}`;
+      whatsappLink.href = waLink;
+      whatsappLink.textContent = sellerDisplay;
+
+      // link "Falar com o vendedor" também abre o whatsapp
+      startChat.href = waLink;
+      startChat.target = '_blank';
+    });
+
+    clearBtn.addEventListener('click',()=>{ priceInput.value=''; after.style.display='none'; contacts.style.display='none'; });
+
+    // fechar modal clicando fora
+    modal.addEventListener('click',(e)=>{ if(e.target===modal) modal.style.display='none'; });
+
+    // permitir Enter no campo
+    priceInput.addEventListener('keydown',(e)=>{ if(e.key==='Enter'){ confirmBtn.click(); } });
+  </script>
+<!-- Botão flutuante do WhatsApp -->
+<a href="https://wa.me/5511917824760" target="_blank" class="whatsapp-float">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" class="whatsapp-icon">
+  <span>Falar com o vendedor</span>
+</a>
+</body>
+</html>
